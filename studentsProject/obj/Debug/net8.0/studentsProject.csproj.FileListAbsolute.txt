@@ -1,0 +1,15 @@
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\bin\Debug\net8.0\studentsProject.exe
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\bin\Debug\net8.0\studentsProject.deps.json
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\bin\Debug\net8.0\studentsProject.runtimeconfig.json
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\bin\Debug\net8.0\studentsProject.dll
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\bin\Debug\net8.0\studentsProject.pdb
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\obj\Debug\net8.0\studentsProject.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\obj\Debug\net8.0\studentsProject.AssemblyInfoInputs.cache
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\obj\Debug\net8.0\studentsProject.AssemblyInfo.cs
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\obj\Debug\net8.0\studentsProject.csproj.CoreCompileInputs.cache
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\obj\Debug\net8.0\studentsProject.sourcelink.json
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\obj\Debug\net8.0\studentsProject.dll
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\obj\Debug\net8.0\refint\studentsProject.dll
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\obj\Debug\net8.0\studentsProject.pdb
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\obj\Debug\net8.0\studentsProject.genruntimeconfig.cache
+C:\Users\Gaming PC\Desktop\עידו\אקדמיית המתכנתים\vs code files\repo\studentsProject\obj\Debug\net8.0\ref\studentsProject.dll

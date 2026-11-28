@@ -1,28 +1,35 @@
 import socket
 import threading
 import time
-from pynput.keyboard import Controller as KeyboardController
+from pynput.keyboard import Controller as KeyboardController, Key
 from pynput.mouse import Controller as MouseController, Button
 
 def create_client():
     client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    client.connect(("127.0.0.1", 8080))
+    client.connect(("10.0.0.6", 8080))
     print("Connected to server")
     return client
 
 
+
+
+
+
 def handle_keyboard(keyboard, data):
+    SPECIAL = {"\b": Key.backspace, "\n": Key.enter, "\t": Key.tab}
     for char in data:
-        if char.isprintable():   # avoid garbage
+        if char in SPECIAL:
+            keyboard.press(SPECIAL[char])
+            keyboard.release(SPECIAL[char])
+        elif char.isprintable():
             keyboard.press(char)
             keyboard.release(char)
-    
+            
 
 def handle_mouse(mouse, data):
     try:
-        parts = data.strip().split()
+        parts = data.strip().replace(",", " ").split()       
         msg_type = parts[0]
-
         if msg_type == "move":
             x = int(parts[1])
             y = int(parts[2])
@@ -56,7 +63,7 @@ def listen_for_commands(client_socket):
 
         while True:
             if buffer.startswith("move "):
-                end = buffer.find("move ", 5)
+                end = next_start(buffer)
                 if end == -1:
                     end = len(buffer)
                 msg = buffer[:end].strip()
@@ -66,7 +73,7 @@ def listen_for_commands(client_socket):
                 buffer = buffer[end:].lstrip()
 
             elif buffer.startswith("click,"):
-                end = buffer.find("click,", 6)
+                end = next_start(buffer)
                 if end == -1:
                     end = len(buffer)
                 msg = buffer[:end].strip()
@@ -76,7 +83,7 @@ def listen_for_commands(client_socket):
                 buffer = buffer[end:].lstrip()
 
             elif buffer.startswith("scroll,"):
-                end = buffer.find("scroll,", 7)
+                end = next_start(buffer)
                 if end == -1:
                     end = len(buffer)
                 msg = buffer[:end].strip()
@@ -100,6 +107,10 @@ def listen_for_commands(client_socket):
         if len(buffer) > 10240:
             buffer = buffer[-1024:]
 
+def next_start(buffer):
+    found = [buffer.find(p, 1) for p in ("move ", "click,", "scroll,")]
+    found = [f for f in found if f != -1]
+    return min(found) if found else len(buffer)
 
 if __name__ == "__main__":
     client_socket = create_client()

@@ -1,5 +1,6 @@
 import socket
 import threading
+import time
 from pynput.keyboard import Controller as KeyboardController
 from pynput.mouse import Controller as MouseController, Button
 

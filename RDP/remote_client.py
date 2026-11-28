@@ -31,6 +31,10 @@ def handle_mouse(mouse, data):
             coords = data.split(',')
             x = int(coords[1])
             y = int(coords[2])
+            mouse.position = (x, y)
+            mouse.click(Button.left)
+
+        elif msg_type == "scroll":
             print(f"Scroll: {data}")
     except:
         pass  # silently ignore bad parses

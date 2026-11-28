@@ -13,6 +13,8 @@ def create_client():
 
 
 
+
+
 def handle_keyboard(keyboard, data):
     SPECIAL = {"\b": Key.backspace, "\n": Key.enter, "\t": Key.tab}
     for char in data:

@@ -30,15 +30,18 @@ def mouse_thread(client_socket):
         message = f"move {x} {y}"
         client_socket.send(message.encode())
         print(f"Mouse moved to: {x}, {y}")
+
     def on_click(x, y, button, pressed):    
         if pressed:
             message = f"click,{x},{y}"
             client_socket.send(message.encode())
             print(f"Mouse clicked at: {x}, {y} with button {button}")
+
     def on_scroll(x, y, dx, dy):
         message = f"scroll,{x},{y}"
         client_socket.send(message.encode())
         print(f"Mouse scrolled at: {x}, {y} with delta {dx}, {dy}")
+        
     with MouseListener(on_move=on_move, on_click=on_click, on_scroll=on_scroll) as mouse_listener:
         mouse_listener.join()
 

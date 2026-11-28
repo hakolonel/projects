@@ -15,7 +15,7 @@ def handle_keyboard(keyboard, data):
         if char.isprintable():   # avoid garbage
             keyboard.press(char)
             keyboard.release(char)
-
+    
 
 def handle_mouse(mouse, data):
     try:
@@ -31,10 +31,6 @@ def handle_mouse(mouse, data):
             coords = data.split(',')
             x = int(coords[1])
             y = int(coords[2])
-            mouse.position = (x, y)
-            mouse.click(Button.left)
-
-        elif msg_type == "scroll":
             print(f"Scroll: {data}")
     except:
         pass  # silently ignore bad parses
@@ -108,7 +104,7 @@ if __name__ == "__main__":
 
     try:
         while True:
-            pass
+            time.sleep(1)
     except KeyboardInterrupt:
         print("Client shutting down...")
         client_socket.close()

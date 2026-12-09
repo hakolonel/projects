@@ -4,7 +4,7 @@ import socket
 import struct
 import time
 
-host = '127.0.0.1'
+host = '10.0.0.6'
 port = 8081
 
 
